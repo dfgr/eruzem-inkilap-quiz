@@ -1058,3 +1058,62 @@ body.light-mode .review-item {
         padding: 30px 20px;
     }
 }
+
+/* ==========================================================================
+   AUDIO PLAYER CARD STYLES
+   ========================================================================== */
+.audio-player-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--border-radius-md);
+    padding: 24px;
+    margin-bottom: 35px;
+    box-shadow: var(--shadow-main), var(--shadow-inset);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    transition: var(--transition-smooth);
+}
+
+.audio-player-card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 10px 25px -10px var(--accent-glow);
+}
+
+.audio-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.podcast-color {
+    background: rgba(139, 92, 246, 0.15);
+    color: hsl(263, 90%, 60%);
+}
+
+.audio-text-details h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.audio-text-details p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.custom-audio-element {
+    width: 100%;
+    height: 40px;
+    border-radius: 30px;
+    background: var(--bg-secondary);
+}
+
+body.light-mode .custom-audio-element {
+    background: var(--bg-primary);
+}
+
