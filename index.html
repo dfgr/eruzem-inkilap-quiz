@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERUZEM Atatürk İlkeleri ve İnkılap Tarihi II - Sınav Hazırlık Platformu</title>
+    <meta name="description" content="Erciyes Üniversitesi Uzaktan Eğitim Merkezi (ERUZEM) Atatürk İlkeleri ve İnkılap Tarihi II dersi final sınavı için 100 soruluk interaktif soru çözme ve çalışma platformu.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode">
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <i class="fa-solid fa-graduation-cap logo-icon"></i>
+                <div class="logo-text">
+                    <span class="logo-title">ERUZEM İnkılap Tarihi II</span>
+                    <span class="logo-subtitle">Sınav Hazırlık Platformu</span>
+                </div>
+            </div>
+            <button id="theme-toggle-btn" class="theme-btn" aria-label="Temayı Değiştir" title="Aydınlık/Karanlık Mod">
+                <i class="fa-solid fa-sun icon-sun"></i>
+                <i class="fa-solid fa-moon icon-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- 1. GİRİŞ EKRANI (HOME SCREEN) -->
+        <section id="home-screen" class="view-section active">
+            <div class="welcome-card">
+                <h1>Atatürk İlkeleri ve İnkılap Tarihi II</h1>
+                <p class="welcome-desc">
+                    Bahar dönemi ders notlarından (11 slayt) özenle derlenmiş, sınav formatına uygun <strong>100 adet</strong> çoktan seçmeli soru ile final sınavına eksiksiz hazırlanın.
+                </p>
+                <div class="global-stats-bar">
+                    <div class="stat-box">
+                        <span class="stat-val" id="stat-high-score">0%</span>
+                        <span class="stat-lbl">En Yüksek Skor</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val" id="stat-completed-runs">0</span>
+                        <span class="stat-lbl">Çözülen Sınav</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val" id="stat-wrong-count">0</span>
+                        <span class="stat-lbl">Yanlış Havuzu</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Sınav Modu Seçin</h2>
+            <div class="modes-grid">
+                <!-- Hızlı Pratik Modu -->
+                <button id="mode-practice-btn" class="mode-card">
+                    <div class="mode-icon-wrapper practice-color">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div class="mode-info">
+                        <h3>Pratik Yap (20 Soru)</h3>
+                        <p>100 soru arasından rastgele seçilen 20 soruyla hızlıca kendini dene.</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                </button>
+
+                <!-- Maraton Modu -->
+                <button id="mode-marathon-btn" class="mode-card">
+                    <div class="mode-icon-wrapper marathon-color">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="mode-info">
+                        <h3>Maraton (100 Soru)</h3>
+                        <p>Tüm soru havuzunu tek seferde gör, kendini gerçek final provasına hazırla.</p>
+                    </div>
+                    <i class="fa-solid fa-chevron-right arrow-icon"></i>
+                </button>
+
+                <!-- Yanlışları Tekrar Çöz Modu -->
+                <button id="mode-review-btn" class="mode-card" disabled>
+                    <div class="mode-icon-wrapper review-color">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                    <div class="mode-info">
+                        <h3>Yanlışları Tekrar Çöz</h3>
+                        <p>Daha önce yanlış cevapladığın soruları sıfırlayana kadar tekrar et.</p>
+                    </div>
+                    <span class="badge" id="wrong-badge">0</span>
+                </button>
+            </div>
+
+            <h2 class="section-title">Konuya Göre Çalış</h2>
+            <div class="categories-grid" id="categories-container">
+                <!-- JavaScript tarafından doldurulacak -->
+            </div>
+        </section>
+
+        <!-- 2. SINAV EKRANI (QUIZ SCREEN) -->
+        <section id="quiz-screen" class="view-section">
+            <div class="quiz-header">
+                <span class="category-badge" id="quiz-category-badge">Kategori</span>
+                <span class="question-progress" id="quiz-progress-text">Soru 1/20</span>
+            </div>
+
+            <div class="progress-bar-wrapper">
+                <div class="progress-bar-fill" id="quiz-progress-bar" style="width: 5%;"></div>
+            </div>
+
+            <div class="quiz-card">
+                <h2 class="question-text" id="question-display-text">Soru metni buraya gelecek...</h2>
+
+                <div class="options-list" id="options-display-list">
+                    <!-- JavaScript tarafından doldurulacak -->
+                </div>
+
+                <!-- Soru Cevaplandıktan Sonra Açılan Açıklama Alanı -->
+                <div class="explanation-box" id="explanation-container">
+                    <div class="explanation-header">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>Ders Notlarından Açıklama</span>
+                    </div>
+                    <p class="explanation-text" id="explanation-display-text">
+                        Bu sorunun doğru cevabı şundan dolayı A seçeneğidir...
+                    </p>
+                </div>
+            </div>
+
+            <div class="quiz-navigation">
+                <button id="quit-quiz-btn" class="btn btn-outline">
+                    <i class="fa-solid fa-xmark"></i> Sınavdan Çık
+                </button>
+                <button id="next-question-btn" class="btn btn-primary" disabled>
+                    Sonraki Soru <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. SONUÇ EKRANI (RESULTS SCREEN) -->
+        <section id="results-screen" class="view-section">
+            <div class="results-card">
+                <h2>Sınav Tamamlandı!</h2>
+                
+                <div class="score-circle-wrapper">
+                    <svg class="score-ring" width="160" height="160">
+                        <circle class="score-ring-bg" cx="80" cy="80" r="70"></circle>
+                        <circle class="score-ring-progress" id="results-ring-progress" cx="80" cy="80" r="70" stroke-dasharray="439.8" stroke-dashoffset="439.8"></circle>
+                    </svg>
+                    <div class="score-text">
+                        <span class="score-percent" id="results-percent">0%</span>
+                        <span class="score-fraction" id="results-score-fraction">0/20 Doğru</span>
+                    </div>
+                </div>
+
+                <div class="results-stats">
+                    <div class="result-stat-item">
+                        <span class="val green-text" id="results-correct-count">0</span>
+                        <span class="lbl">Doğru</span>
+                    </div>
+                    <div class="result-stat-item">
+                        <span class="val red-text" id="results-incorrect-count">0</span>
+                        <span class="lbl">Yanlış</span>
+                    </div>
+                    <div class="result-stat-item">
+                        <span class="val" id="results-duration">00:00</span>
+                        <span class="lbl">Süre</span>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button id="retry-quiz-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-arrow-rotate-right"></i> Tekrar Çöz
+                    </button>
+                    <button id="go-home-btn" class="btn btn-outline">
+                        <i class="fa-solid fa-house"></i> Ana Sayfa
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hatalı Soruların Detaylı Listesi -->
+            <div class="review-panel" id="results-review-panel">
+                <h3 class="panel-title">Yanlış Cevapladığın Soruları İncele</h3>
+                <div class="review-questions-list" id="review-questions-container">
+                    <!-- JavaScript tarafından doldurulacak -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>© 2026 ERUZEM Hazırlık Platformu • ERÜ Atatürk İlkeleri ve İnkılap Tarihi II</p>
+    </footer>
+
+    <!-- Audio elements for feedback (Optional, nice aesthetics detail) -->
+    <audio id="audio-correct" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-84.wav" preload="auto"></audio>
+    <audio id="audio-incorrect" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav" preload="auto"></audio>
+
+    <!-- App JavaScript Files -->
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
